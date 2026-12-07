@@ -32,6 +32,8 @@ jobs:
         run: python scripts/generate_aca_articles.py
       - name: Apply production origin to static files
         run: python scripts/apply_site_origin.py --origin "$SITE_ORIGIN"
+      - name: Test coverage year and official Marketplace verification
+        run: python -m unittest discover -s tests -p 'test_methodology_coverage_year.py'
       - name: Audit SEO and AdSense checklist
         run: python scripts/audit_seo_adsense.py --write-report
       - name: Audit performance budget
