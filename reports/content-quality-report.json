@@ -24,7 +24,7 @@
   "search_index_articles": 310,
   "search_index_guides": 5,
   "search_index_trust_pages": 4,
-  "blog_size_bytes": 56174,
+  "blog_size_bytes": 56271,
   "blog_schema_posts": 18,
   "html_files_checked": 416,
   "html_with_skip_links": 416,
@@ -59,12 +59,12 @@
   "word_count_min_avg_max": [
     1365,
     1609,
-    2648
+    2644
   ],
   "hub_word_min_avg_max": [
     2335,
     2474,
-    2648
+    2644
   ],
   "nonhub_word_min_avg_max": [
     1365,
