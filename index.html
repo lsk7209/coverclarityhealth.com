@@ -493,14 +493,15 @@
         <p class="lead hero-sub">
           A plain-language estimate of your monthly Marketplace premium, shown <b>with</b> the enhanced subsidies and <b>without</b> them. The enhanced credits expired December 31, 2025; here is what that could mean for you.
         </p>
+        <p class="caption" style="margin:0 auto 16px; max-width:56ch;"><b>Shopping for 2027 coverage?</b> These are 2026 estimates. <a href="methodology.html#verify-coverage-year">See how to check 2027 prices</a>.</p>
         <div class="hero-chips" aria-label="Privacy and freshness notes">
           <span class="chip">🔒 Nothing saved or sent</span>
-          <span class="chip">🕒 Updated Jun 5, 2026</span>
+          <span class="chip">🕒 Updated Dec 26, 2026</span>
           <span class="chip">✓ No sign-up, no quote calls</span>
         </div>
       </div>
 
-      <div class="wrap-wide" id="calc">
+      <div class="wrap-wide" id="calc" data-clarity-mask="true">
         <section class="calc-shell card calculator" aria-label="2026 Florida premium estimator">
           <div class="spread" style="margin-bottom:16px; flex-wrap:wrap;">
             <div class="row" style="gap:10px;">
@@ -587,12 +588,11 @@
     <section class="trustband" id="trust">
       <div class="wrap spread" style="padding-top:26px; padding-bottom:26px; flex-wrap:wrap;">
         <div class="stack" style="--gap:10px;">
-          <div class="sourcerow"><b>Method sources</b><a href="#methodology">Illustrative rate model</a><a href="#methodology">IRS contribution tables</a><a href="#methodology">2026 HHS Poverty Guidelines</a></div>
-          <div class="datestamp tnum"><span><b>Last updated</b> Jun 5, 2026</span><span><b>Plan year</b> 2026</span><span><b>Regime as of</b> Jun 1, 2026</span></div>
+          <div class="sourcerow"><b>Method sources</b><a href="#methodology">Illustrative rate model</a><a href="#methodology">IRS Rev. Proc. 2025-25</a><a href="#methodology">2025 HHS Poverty Guidelines (for 2026 coverage)</a></div>
+          <div class="datestamp tnum"><span><b>Last updated</b> Dec 26, 2026</span><span><b>Plan year</b> 2026</span><span><b>Regime as of</b> Jun 1, 2026</span></div>
         </div>
-        <a class="reviewer" href="#trust">
-          <span class="avatar">DM</span>
-          <span><b style="display:block; color:var(--ink); font-size:.88rem; line-height:1.2;">Reviewed by Diane Marsh</b><span class="caption">Licensed Health Insurance Counselor (FL)</span></span>
+        <a class="reviewer" href="editorial-policy.html">
+          <span><b style="display:block; color:var(--ink); font-size:.88rem; line-height:1.2;">Editorial policy</b><span class="caption">How sources are used and corrections work</span></span>
         </a>
       </div>
     </section>
@@ -629,7 +629,7 @@
         <div class="eyebrow" style="margin-bottom:8px;">Methodology snapshot</div>
         <h2 class="h2">What this estimate does and does not do</h2>
         <p class="muted" style="max-width:78ch;">
-          The calculator estimates the benchmark Silver plan premium, the federal poverty level percentage, and the premium tax credit under two rule sets. Rates are illustrative for implementation and must be replaced with filed 2026 CMS data before consumer launch.
+          The calculator estimates the benchmark Silver plan premium, the federal poverty level percentage, and the premium tax credit under two rule sets. Benchmark premiums are illustrative planning figures, not filed 2026 plan rates, so your real premium can differ a lot.
         </p>
         <p class="muted" style="max-width:78ch; margin-bottom:0;">
           This is not a quote, not enrollment, and not insurance, tax, or legal advice. Confirm actual coverage and pricing at HealthCare.gov. See the full <a href="methodology.html">Florida ACA subsidy methodology</a>.
@@ -690,20 +690,21 @@
     </div>
   </footer>
 
-  <div class="calc-sticky" id="stickyCta">
+  <div class="calc-sticky" id="stickyCta" data-clarity-mask="true">
     <div style="font-weight:700;">See your 2026 estimate</div>
     <button class="btn btn-primary" type="button" id="stickyBtn">Calculate →</button>
   </div>
 
   <script>
-    const FPL_BASE = 15960;
-    const FPL_ADD = 5680;
+    // 2026 coverage uses the 2025 HHS poverty guidelines (healthcare.gov glossary).
+    const FPL_BASE = 15650;
+    const FPL_ADD = 5500;
     const METROS = {
-      miami: { label: "Miami-Fort Lauderdale", base: 485, area: "FL Rating Area 51" },
-      tampa: { label: "Tampa-St. Petersburg", base: 442, area: "FL Rating Area 41" },
-      orlando: { label: "Orlando-Kissimmee", base: 458, area: "FL Rating Area 38" },
-      jacksonville: { label: "Jacksonville", base: 470, area: "FL Rating Area 21" },
-      tallahassee: { label: "Tallahassee", base: 505, area: "FL Rating Area 11" }
+      miami: { label: "Miami-Fort Lauderdale", base: 485, area: "FL Rating Area 43 (Miami-Dade County)" },
+      tampa: { label: "Tampa-St. Petersburg", base: 442, area: "FL Rating Area 28 (Hillsborough County)" },
+      orlando: { label: "Orlando-Kissimmee", base: 458, area: "FL Rating Area 48 (Orange County)" },
+      jacksonville: { label: "Jacksonville", base: 470, area: "FL Rating Area 15 (Duval County)" },
+      tallahassee: { label: "Tallahassee", base: 505, area: "FL Rating Area 36 (Leon County)" }
     };
     const AGE_CURVE = {
       0:.765,1:.765,2:.765,3:.765,4:.765,5:.765,6:.765,7:.765,8:.765,9:.765,10:.765,11:.765,12:.765,13:.765,14:.765,15:.833,16:.859,17:.885,18:.913,19:.941,20:.970,
@@ -724,40 +725,44 @@
       if (pct <= 400) return lerp(pct, 300, 400, 6, 8.5) / 100;
       return .085;
     }
+    // IRS Rev. Proc. 2025-25, applicable percentage table for 2026.
     function applicableOriginal(pct) {
-      if (pct < 133) return .0207;
-      if (pct <= 150) return lerp(pct, 133, 150, 3.10, 4.14) / 100;
-      if (pct <= 200) return lerp(pct, 150, 200, 4.14, 6.52) / 100;
-      if (pct <= 250) return lerp(pct, 200, 250, 6.52, 8.33) / 100;
-      if (pct <= 300) return lerp(pct, 250, 300, 8.33, 9.83) / 100;
-      if (pct <= 400) return .0983;
+      if (pct < 133) return .0210;
+      if (pct <= 150) return lerp(pct, 133, 150, 3.14, 4.19) / 100;
+      if (pct <= 200) return lerp(pct, 150, 200, 4.19, 6.60) / 100;
+      if (pct <= 250) return lerp(pct, 200, 250, 6.60, 8.44) / 100;
+      if (pct <= 300) return lerp(pct, 250, 300, 8.44, 9.96) / 100;
+      if (pct <= 400) return .0996;
       return null;
     }
-    function benchmarkMonthly() {
+    function benchmarkMonthly(includeTobacco) {
       const base = METROS[state.metro].base;
       const adults = state.ages.filter((a) => a >= 21).sort((a, b) => b - a);
       const kids = state.ages.filter((a) => a < 21).sort((a, b) => b - a).slice(0, 3);
       return adults.concat(kids).reduce((sum, age) => {
-        const tobacco = state.tobacco && age >= 21 ? 1.15 : 1;
+        const tobacco = includeTobacco && state.tobacco && age >= 21 ? 1.15 : 1;
         return sum + base * ageFactor(age) * tobacco;
       }, 0);
     }
-    function regimeResult(appPct, benchmark) {
-      if (appPct === null) return { eligible: false, credit: 0, net: benchmark };
+    // The credit is figured on the non-tobacco benchmark; any tobacco surcharge is paid by the enrollee.
+    function regimeResult(appPct, benchmark, premium) {
+      if (appPct === null) return { eligible: false, credit: 0, net: premium };
       const contributionMonthly = (appPct * state.income) / 12;
       const credit = Math.max(0, benchmark - contributionMonthly);
-      return { eligible: true, credit, net: Math.max(0, benchmark - credit) };
+      return { eligible: true, credit, net: Math.max(0, premium - credit) };
     }
     function estimate() {
       const poverty = fpl(state.size);
       const pct = state.income / poverty * 100;
-      const benchmark = benchmarkMonthly();
-      const enhanced = regimeResult(applicableEnhanced(pct), benchmark);
-      const original = regimeResult(applicableOriginal(pct), benchmark);
+      const benchmark = benchmarkMonthly(false);
+      const premium = benchmarkMonthly(true);
+      const enhanced = regimeResult(applicableEnhanced(pct), benchmark, premium);
+      const original = regimeResult(applicableOriginal(pct), benchmark, premium);
       return {
         poverty,
         pct,
         benchmark,
+        surcharge: premium - benchmark,
         enhanced,
         original,
         diff: original.net - enhanced.net,
@@ -792,7 +797,7 @@
     }
     function updateHints() {
       const res = estimate();
-      $("metroHint").textContent = "Resolves to your " + METROS[state.metro].area + ".";
+      $("metroHint").textContent = "Example county: " + METROS[state.metro].area + ". HealthCare.gov prices by your own county.";
       $("fplHint").textContent = "About " + Math.round(res.pct) + "% of the federal poverty level for a household of " + state.size + ".";
     }
     function renderResults() {
@@ -804,7 +809,7 @@
           <span aria-hidden="true" style="color:var(--quiet);">ⓘ</span>
           <div>
             <div class="eyebrow" style="color:var(--quiet); margin-bottom:3px;">Current law as of Jun 5, 2026</div>
-            <div style="font-size:.93rem; line-height:1.5; color:var(--ink-soft);">The enhanced premium tax credits <b>expired December 31, 2025</b>. Current-law estimates use the pre-2021 rules. We update this when Congress acts.</div>
+            <div style="font-size:.93rem; line-height:1.5; color:var(--ink-soft);">The enhanced premium tax credits <b>expired December 31, 2025</b>. Current-law estimates use the IRS 2026 contribution table (Rev. Proc. 2025-25). We update this when Congress acts.</div>
           </div>
         </div>`;
 
@@ -833,6 +838,7 @@
             </div>
             <a class="chip chip-accent" href="#methodology">Estimate, not a quote · confirm at HealthCare.gov</a>
           </div>
+          <p class="caption" style="margin:0;"><b>Illustrative numbers.</b> Benchmark premiums here are planning figures, not filed 2026 plan rates, so your real premium can differ a lot. Get actual prices at HealthCare.gov.</p>
           <div class="cmp-cards">
             <div class="result-card fav">
               <div class="coltag fav">With enhanced credits</div>
@@ -842,7 +848,7 @@
             </div>
             <div class="result-card inc">
               <div class="coltag inc">Without enhanced credits</div>
-              <div class="caption" style="margin:3px 0 14px;">Current law · pre-2021 rules</div>
+              <div class="caption" style="margin:3px 0 14px;">Current law · IRS 2026 table</div>
               <div class="big-money" style="color:var(--increase-deep);">${originalLabel}</div>
               <div class="caption" style="margin-top:4px;">${res.original.eligible ? "You would pay each month" : "Over 400% FPL · full benchmark price"}</div>
             </div>
@@ -855,7 +861,8 @@
           <div class="panel" style="padding:16px 18px;">
             <div class="spread" style="margin-bottom:8px;"><b style="font-size:.95rem;">How we got there</b><a href="#methodology" style="font-size:.85rem;">Methodology →</a></div>
             <div class="breakdown-grid tnum">
-              <span>Benchmark Silver plan (SLCSP)</span><b style="text-align:right;">${money(res.benchmark)}/mo</b>
+              <span>Benchmark Silver plan (SLCSP, illustrative)</span><b style="text-align:right;">${money(res.benchmark)}/mo</b>
+              ${res.surcharge > 0 ? `<span>Tobacco surcharge (not covered by the credit)</span><b style="text-align:right;">+${money(res.surcharge)}/mo</b>` : ""}
               <span>Estimated credit · enhanced rules</span><b style="text-align:right; color:var(--favorable-deep);">−${money(res.enhanced.credit)}/mo</b>
               <span>Estimated credit · current law</span><b style="text-align:right; color:var(--increase-deep);">${res.original.eligible ? "−" + money(res.original.credit) + "/mo" : "none"}</b>
             </div>
@@ -866,21 +873,18 @@
         if (res.over400) {
           body += `<div style="display:flex; gap:11px; align-items:flex-start; background:var(--increase-tint); border:1px solid var(--increase-line); border-radius:var(--r); padding:13px 16px;"><span aria-hidden="true">ⓘ</span><div style="font-size:.92rem;"><b style="color:var(--increase-deep);">Above 400% of the poverty level.</b> Under current law there is no premium tax credit over this threshold. The enhanced rules removed that cliff.</div></div>`;
         }
-        body += `<div class="spread" style="flex-wrap:wrap; gap:12px; padding-top:4px;"><div class="datestamp tnum"><span><b>Last updated</b> Jun 5, 2026</span><span><b>Plan year</b> 2026</span><span><b>Regime as of</b> Jun 1, 2026</span></div><div class="caption">🔒 Your numbers stay in your browser. Nothing is saved or sent.</div></div>`;
+        body += `<div class="spread" style="flex-wrap:wrap; gap:12px; padding-top:4px;"><div class="datestamp tnum"><span><b>Last updated</b> Dec 26, 2026</span><span><b>Plan year</b> 2026</span><span><b>Regime as of</b> Jun 1, 2026</span></div><div class="caption">🔒 Your numbers stay in your browser. Nothing is saved or sent.</div></div>`;
       }
 
       results.innerHTML = body;
       updateSticky(res);
-      history.replaceState(null, "", "?" + new URLSearchParams({
-        metro: state.metro,
-        size: state.size,
-        ages: state.ages.join("-"),
-        income: state.income,
-        tobacco: state.tobacco ? "1" : "0"
-      }).toString());
     }
     function updateSticky(res) {
       const sticky = $("stickyCta");
+      if (res && res.coverageGap) {
+        sticky.innerHTML = `<div style="font-weight:700;">Florida coverage gap</div><button class="btn btn-primary" type="button" id="stickyAdjust">Adjust</button>`;
+        $("stickyAdjust").addEventListener("click", () => $("calc").scrollIntoView({ behavior: "smooth" }));
+      }
       if (res && !res.coverageGap) {
         sticky.innerHTML = `<div style="line-height:1.2;"><div style="font-size:.74rem; color:var(--quiet);">Without enhanced credits</div><div class="tnum" style="font-weight:700; color:var(--increase-deep); font-size:1.12rem;">+${money(Math.max(0, res.diff))}/mo more</div></div><button class="btn btn-primary" type="button" id="stickyAdjust">Adjust</button>`;
         $("stickyAdjust").addEventListener("click", () => $("calc").scrollIntoView({ behavior: "smooth" }));

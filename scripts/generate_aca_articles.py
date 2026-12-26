@@ -43,13 +43,13 @@ OFFICIAL_SOURCES = [
     },
     {
         "label": "IRS Rev. Proc. 2025-25",
-        "url": "https://www.eitc.irs.gov/irb/2025-32_IRB",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-25-25.pdf",
         "claim": "2026 applicable percentage table and required contribution percentage.",
     },
     {
-        "label": "HHS/ASPE 2026 Poverty Guidelines",
+        "label": "HHS/ASPE 2025 Poverty Guidelines",
         "url": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines",
-        "claim": "2026 poverty guidelines for the 48 contiguous states and D.C.",
+        "claim": "2025 poverty guidelines, which apply to 2026 Marketplace coverage.",
     },
     {
         "label": "HealthCare.gov cost-sharing reductions",
@@ -63,12 +63,12 @@ OFFICIAL_SOURCES = [
     },
     {
         "label": "CMS 2026 Marketplace Open Enrollment report",
-        "url": "https://www.cms.gov/newsroom/fact-sheets/marketplace-2026-open-enrollment-period-report-final-national-snapshot",
+        "url": "https://www.cms.gov/newsroom/fact-sheets/marketplace-2026-open-enrollment-period-report-national-snapshot",
         "claim": "CMS enrollment snapshot and Marketplace participation context.",
     },
     {
         "label": "KFF enhanced premium tax credit analysis",
-        "url": "https://www.kff.org/affordable-care-act/issue-brief/how-much-more-would-people-pay-in-premiums-if-the-acas-enhanced-premium-tax-credits-expired/",
+        "url": "https://www.kff.org/affordable-care-act/aca-marketplace-premium-payments-would-more-than-double-on-average-next-year-if-enhanced-premium-tax-credits-expire/",
         "claim": "Independent analysis of enhanced premium tax credit expiration effects.",
     },
 ]
@@ -122,7 +122,7 @@ GUIDE_TOPICS = [
     ("Florida Medicaid coverage gap explanation", "income below 100 percent FPL", "coverage gap", "Why the calculator should explain the gap instead of showing a normal result."),
     ("SLCSP benchmark Silver premium", "second lowest cost Silver plan", "methodology", "How SLCSP supports the premium tax credit estimate."),
     ("cost-sharing reductions on Silver plans", "CSR eligibility", "CSR", "Why CSR affects out-of-pocket costs, not just the premium."),
-    ("federal poverty level for ACA subsidies", "2026 poverty guidelines", "FPL", "How household size changes the income percentage used by the estimate."),
+    ("federal poverty level for ACA subsidies", "2025 poverty guidelines", "FPL", "How household size changes the income percentage used by the estimate."),
     ("HealthCare.gov confirmation checklist", "Marketplace enrollment", "official confirmation", "What to verify on the official Marketplace after using an estimate."),
     ("ACA metal tiers and subsidy estimates", "Bronze Silver Gold plans", "metal tiers", "Why the calculator uses a benchmark Silver reference even if a reader buys another metal level."),
     ("Marketplace income estimate mistakes", "2026 income projection", "income estimate", "Common ways a reader can misread annual income in the calculator."),
@@ -2242,7 +2242,7 @@ def render_blog(topics):
     def grid_content(items, empty_label):
         if items:
             return ''.join(card(topic) for topic in items)
-        return f'<div class="empty-state">No {esc(empty_label)} are published yet. Queued guides are released every five hours and appear here when they become indexable.</div>'
+        return f'<div class="empty-state">No {esc(empty_label)} are published yet. Guides appear here once they are published.</div>'
 
     hub_cards = []
     cluster_sections = []
@@ -2286,7 +2286,7 @@ def render_blog(topics):
             "@type": "Blog",
             "@id": f"{SITE_ORIGIN}/blog.html#blog",
             "name": "Florida ACA Subsidy Guides 2026",
-            "description": "A structured 200-guide library for Florida ACA subsidy estimates and Marketplace verification.",
+            "description": "A structured guide library for Florida ACA subsidy estimates and Marketplace verification.",
             "url": f"{SITE_ORIGIN}/blog.html",
             "publisher": {"@id": f"{SITE_ORIGIN}/#organization"},
             "blogPost": [
@@ -2321,7 +2321,7 @@ def render_blog(topics):
   <meta property="og:url" content="{SITE_ORIGIN}/blog.html">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Florida ACA Subsidy Guides 2026 | CoverClarity Blog">
-  <meta name="twitter:description" content="A structured 200-guide library for Florida ACA subsidy estimates and Marketplace verification.">
+  <meta name="twitter:description" content="A structured guide library for Florida ACA subsidy estimates and Marketplace verification.">
   <style>
     :root{{--paper:#faf7f1;--paper2:#f3eee3;--card:#fffdf9;--ink:#1b2a36;--soft:#34434f;--muted:#5b7184;--line:#e4dccb;--accent:#c8862b;--accent2:#a66c1c;--serif:Georgia,serif;--sans:system-ui,-apple-system,Segoe UI,sans-serif}}
     *{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}}a{{color:var(--accent2)}}:focus-visible{{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}}.skip-link{{position:absolute;left:-999px;top:14px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:7px;z-index:9999}}.skip-link:focus{{left:14px}}.wrap{{max-width:1180px;margin:auto;padding:0 22px}}.top{{border-bottom:1px solid var(--line);background:var(--paper)}}.nav{{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}}.brand{{font:700 1.3rem var(--serif);color:var(--ink);text-decoration:none;white-space:nowrap}}.nav nav{{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}}.nav nav a{{font-weight:650;text-decoration:none;color:var(--soft)}}.hero{{padding:48px 0 28px}}.eyebrow{{color:var(--accent2);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800}}.h1{{font:500 clamp(2.1rem,5vw,3.8rem)/1.05 var(--serif);max-width:15ch;margin:.35em 0}}.lead{{font-size:1.16rem;color:var(--soft);max-width:70ch}}.section-head{{border-top:1px solid var(--line);padding-top:28px;margin-top:36px}}.section-head h2{{font:600 1.75rem/1.2 var(--serif);margin:0 0 6px}}.section-head p{{color:var(--soft);margin:0;max-width:70ch}}.quick-nav{{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 34px}}.quick-nav a{{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;text-decoration:none;font-weight:700}}.library-tools{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0 30px;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;align-items:end}}.library-tools label{{display:block;font-size:.82rem;font-weight:800;color:var(--muted);margin-bottom:6px}}.library-tools input,.library-tools select{{width:100%;border:1px solid var(--line);border-radius:8px;background:#fffdf9;color:var(--ink);padding:11px 12px;font:inherit}}.result-status{{font-size:.9rem;color:var(--muted);margin:10px 0 0}}.no-results,.empty-state{{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0 34px;color:var(--soft)}}.no-results{{display:none}}.empty-state{{grid-column:1/-1;margin:0}}.grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:18px 0 44px}}.more-link{{margin:-26px 0 38px;font-weight:700}}.card{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:inherit;min-height:280px}}.card[hidden]{{display:none}}.card:hover{{border-color:var(--accent)}}.tag{{display:inline-block;background:#fbf3e1;color:var(--accent2);border:1px solid #e8d2a6;border-radius:99px;padding:4px 10px;font-size:.76rem;font-weight:700}}.card h2{{font:600 1.28rem/1.2 var(--serif);margin:14px 0 8px}}.meta{{font-size:.82rem;color:var(--muted)}}.cta{{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:22px;margin:10px 0 34px}}.btn{{display:inline-block;background:var(--accent);color:white;text-decoration:none;border-radius:7px;padding:12px 18px;font-weight:800}}footer{{background:var(--ink);color:rgba(255,255,255,.72);padding:34px 0;margin-top:40px}}@media(max-width:980px){{.grid{{grid-template-columns:repeat(2,1fr)}}.library-tools{{grid-template-columns:1fr}}}}@media(max-width:680px){{.grid{{grid-template-columns:1fr}}.nav{{height:auto;align-items:flex-start;padding-top:14px;padding-bottom:14px}}.nav nav{{justify-content:flex-start}}}}

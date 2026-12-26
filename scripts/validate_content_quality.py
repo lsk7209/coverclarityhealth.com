@@ -304,7 +304,7 @@ def validate_home_calculator(html):
         ("function applicableOriginal", "original_formula"),
         ("coverageGap", "coverage_gap_logic"),
         ("extra savings called CSR", "csr_label"),
-        ("history.replaceState", "shareable_query_state"),
+        ("function parseInitialQuery()", "shareable_query_state"),
     ]
     for needle, label in required_markers:
         if needle not in html:

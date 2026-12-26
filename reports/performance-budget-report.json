@@ -18,46 +18,46 @@
     "largest_html": [
       {
         "file": "guides/official-verification-and-troubleshooting-guides.html",
-        "bytes": 59963
+        "bytes": 60068
       },
       {
         "file": "guides/county-and-rating-area-guides.html",
-        "bytes": 56315
+        "bytes": 56420
       },
       {
         "file": "blog.html",
-        "bytes": 56174
+        "bytes": 56271
       },
       {
         "file": "guides/plan-selection-and-out-of-pocket-guides.html",
-        "bytes": 53316
+        "bytes": 53421
       },
       {
         "file": "guides/tax-magi-and-reconciliation-guides.html",
-        "bytes": 51308
+        "bytes": 51413
       },
       {
         "file": "guides/life-event-and-income-change-guides.html",
-        "bytes": 50774
+        "bytes": 50879
       },
       {
         "file": "index.html",
-        "bytes": 47524
+        "bytes": 48938
       },
       {
         "file": "aca/when-moving-to-florida-from-another-state-changes-a-florida-aca-subsidy-estimate.html",
-        "bytes": 33639
+        "bytes": 33754
       },
       {
         "file": "aca/how-to-update-a-florida-aca-subsidy-estimate-after-starting-a-small-business.html",
-        "bytes": 33587
+        "bytes": 33716
       },
       {
         "file": "aca/how-to-update-a-florida-aca-subsidy-estimate-after-dependent-returning-home.html",
-        "bytes": 33369
+        "bytes": 33474
       }
     ],
-    "article_average_bytes": 25416,
+    "article_average_bytes": 25533,
     "largest_inline_style": [
       {
         "file": "index.html",
